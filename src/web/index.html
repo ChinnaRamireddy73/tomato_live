@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f6f1" />
+    <meta
+      name="description"
+      content="Order from local restaurants and follow your delivery with Tomato Live."
+    />
+    <title>Tomato Live — Local food, delivered</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d2822;
+        --muted: #718078;
+        --paper: #f8f6f1;
+        --card: #fffefa;
+        --line: #e8e7df;
+        --green: #245c43;
+        --green-dark: #184a34;
+        --orange: #e97645;
+        --soft-green: #e9f1e9;
+        --shadow: 0 16px 48px rgb(34 45 38 / 8%);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 86% 5%, rgb(236 214 171 / 22%), transparent 30rem),
+          var(--paper);
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgb(29 40 34 / 8%);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-size: 19px;
+        font-weight: 780;
+        letter-spacing: -0.7px;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 12px;
+        color: white;
+        background: var(--green);
+        font-size: 18px;
+      }
+
+      .brand-live {
+        color: var(--orange);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .nav a {
+        color: #536159;
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .nav a:hover {
+        color: var(--green);
+      }
+
+      .account {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .account-name {
+        max-width: 150px;
+        overflow: hidden;
+        color: #526058;
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .button {
+        min-height: 43px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 17px;
+        border: 0;
+        border-radius: 12px;
+        color: white;
+        background: var(--green);
+        font-size: 13px;
+        font-weight: 700;
+        transition:
+          transform 150ms ease,
+          background 150ms ease,
+          box-shadow 150ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+        background: var(--green-dark);
+        box-shadow: 0 7px 16px rgb(36 92 67 / 17%);
+      }
+
+      .button:disabled {
+        cursor: wait;
+        opacity: 0.62;
+        transform: none;
+      }
+
+      .button.secondary {
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: white;
+      }
+
+      .button.secondary:hover {
+        background: #f3f5ef;
+        box-shadow: none;
+      }
+
+      .button.small {
+        min-height: 36px;
+        padding: 0 12px;
+        border-radius: 10px;
+        font-size: 12px;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        overflow: hidden;
+        margin: 28px 0 42px;
+        padding: 48px 58px;
+        border-radius: 27px;
+        background:
+          radial-gradient(circle at 85% 50%, rgb(255 247 220 / 88%) 0 110px, transparent 112px),
+          linear-gradient(112deg, #e6eee3 0%, #f0eee3 58%, #f8e6d5 100%);
+      }
+
+      .hero::after {
+        position: absolute;
+        right: 7%;
+        bottom: -50px;
+        width: 250px;
+        height: 250px;
+        border: 1px solid rgb(36 92 67 / 10%);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .hero-copy {
+        z-index: 1;
+        max-width: 570px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 14px;
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 780;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #52a56e;
+        box-shadow: 0 0 0 4px rgb(82 165 110 / 14%);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 500px;
+        margin-bottom: 15px;
+        font-size: clamp(40px, 5vw, 61px);
+        font-weight: 760;
+        letter-spacing: -3.4px;
+        line-height: 1.02;
+      }
+
+      .hero-copy p {
+        max-width: 440px;
+        margin-bottom: 0;
+        color: #647269;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .hero-art {
+        z-index: 1;
+        width: 215px;
+        height: 215px;
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        margin-right: 35px;
+        border: 1px solid rgb(255 255 255 / 68%);
+        border-radius: 50%;
+        background: rgb(255 255 255 / 35%);
+        box-shadow:
+          inset 0 0 0 16px rgb(255 255 255 / 25%),
+          0 14px 36px rgb(64 71 52 / 9%);
+        font-size: 104px;
+        transform: rotate(-8deg);
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 19px;
+      }
+
+      .section-head h2 {
+        margin-bottom: 5px;
+        font-size: 25px;
+        font-weight: 740;
+        letter-spacing: -1.1px;
+      }
+
+      .section-head p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .restaurant-count {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .restaurant-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .restaurant-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--card);
+        box-shadow: 0 7px 23px rgb(34 45 38 / 4%);
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease;
+      }
+
+      .restaurant-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+
+      .restaurant-art {
+        height: 150px;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 50% 70%, rgb(255 255 255 / 52%) 0 65px, transparent 67px),
+          linear-gradient(130deg, #e6ece2, #f8e5d6);
+        font-size: 65px;
+      }
+
+      .restaurant-card:nth-child(3n + 2) .restaurant-art {
+        background:
+          radial-gradient(circle at 50% 70%, rgb(255 255 255 / 48%) 0 65px, transparent 67px),
+          linear-gradient(130deg, #f2e7d6, #e8eddf);
+      }
+
+      .restaurant-card:nth-child(3n + 3) .restaurant-art {
+        background:
+          radial-gradient(circle at 50% 70%, rgb(255 255 255 / 48%) 0 65px, transparent 67px),
+          linear-gradient(130deg, #efe2d4, #f3eedc);
+      }
+
+      .restaurant-info {
+        padding: 17px 18px 18px;
+      }
+
+      .restaurant-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 7px;
+      }
+
+      .restaurant-meta h3 {
+        overflow: hidden;
+        margin: 0;
+        font-size: 16px;
+        font-weight: 730;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .restaurant-sub {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .restaurant-info .button {
+        width: 100%;
+      }
+
+      .empty-state {
+        grid-column: 1 / -1;
+        padding: 35px 20px;
+        border: 1px dashed #d4d8cf;
+        border-radius: 18px;
+        background: rgb(255 255 255 / 58%);
+        text-align: center;
+      }
+
+      .empty-icon {
+        margin-bottom: 10px;
+        font-size: 34px;
+      }
+
+      .empty-state h3 {
+        margin-bottom: 7px;
+        font-size: 17px;
+      }
+
+      .empty-state p {
+        max-width: 420px;
+        margin: 0 auto 15px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .lower-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+        gap: 18px;
+        align-items: start;
+        margin: 48px 0 60px;
+      }
+
+      .panel {
+        padding: 23px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--card);
+        box-shadow: 0 7px 23px rgb(34 45 38 / 4%);
+      }
+
+      .panel-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 17px;
+      }
+
+      .panel-title h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 740;
+        letter-spacing: -0.6px;
+      }
+
+      .panel-title span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .order-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .order-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 14px;
+        border: 1px solid #eeeee7;
+        border-radius: 13px;
+        background: #fff;
+      }
+
+      .order-main {
+        min-width: 0;
+      }
+
+      .order-name {
+        overflow: hidden;
+        margin-bottom: 5px;
+        font-size: 13px;
+        font-weight: 720;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .order-detail {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .order-actions {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .status-pill {
+        padding: 6px 9px;
+        border-radius: 999px;
+        color: #5b654e;
+        background: #f2f1e9;
+        font-size: 10px;
+        font-weight: 750;
+        text-transform: capitalize;
+      }
+
+      .status-pill.active {
+        color: #245c43;
+        background: #e8f1e9;
+      }
+
+      .order-empty {
+        padding: 19px 12px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      .support-copy {
+        margin-bottom: 16px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .support-form {
+        display: flex;
+        gap: 8px;
+      }
+
+      .support-form input {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .support-answer {
+        margin-top: 13px;
+        padding: 12px;
+        border-radius: 11px;
+        color: #3e4d43;
+        background: var(--soft-green);
+        font-size: 12px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+      }
+
+      .status-track {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+        margin: 17px 0;
+      }
+
+      .track-step {
+        height: 4px;
+        border-radius: 4px;
+        background: #e6e9e2;
+      }
+
+      .track-step.done {
+        background: #61a579;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        z-index: 10;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: rgb(18 28 22 / 48%);
+        backdrop-filter: blur(3px);
+      }
+
+      .modal {
+        width: min(430px, 100%);
+        max-height: min(90vh, 700px);
+        overflow: auto;
+        padding: 27px;
+        border: 1px solid rgb(255 255 255 / 50%);
+        border-radius: 20px;
+        background: var(--card);
+        box-shadow: 0 25px 80px rgb(10 20 12 / 25%);
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 18px;
+      }
+
+      .modal-head h2 {
+        margin: 0 0 5px;
+        font-size: 23px;
+        letter-spacing: -1px;
+      }
+
+      .modal-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .close-button {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: #617067;
+        background: white;
+        font-size: 17px;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        margin-bottom: 17px;
+        padding: 4px;
+        border-radius: 12px;
+        background: #f1f1eb;
+      }
+
+      .tab {
+        min-height: 37px;
+        border: 0;
+        border-radius: 9px;
+        color: #78827a;
+        background: transparent;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .tab.selected {
+        color: var(--ink);
+        background: white;
+        box-shadow: 0 2px 6px rgb(20 30 20 / 7%);
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 13px;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      .field label {
+        color: #47564c;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .field input,
+      .field select,
+      .field textarea,
+      .support-form input {
+        width: 100%;
+        min-height: 43px;
+        padding: 0 12px;
+        border: 1px solid #dedfd7;
+        border-radius: 10px;
+        outline: none;
+        color: var(--ink);
+        background: white;
+        font-size: 12px;
+      }
+
+      .field textarea {
+        min-height: 83px;
+        padding: 11px 12px;
+        resize: vertical;
+      }
+
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus,
+      .support-form input:focus {
+        border-color: #83a98e;
+        box-shadow: 0 0 0 3px rgb(36 92 67 / 9%);
+      }
+
+      .form-hint {
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .form-error {
+        display: none;
+        padding: 10px 11px;
+        border: 1px solid #f1d3c9;
+        border-radius: 10px;
+        color: #a54b37;
+        background: #fff4f0;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .form-error.visible {
+        display: block;
+      }
+
+      .modal-submit {
+        width: 100%;
+        margin-top: 3px;
+      }
+
+      .toast {
+        position: fixed;
+        z-index: 30;
+        right: 24px;
+        bottom: 24px;
+        max-width: min(390px, calc(100% - 48px));
+        padding: 13px 16px;
+        border-radius: 12px;
+        color: white;
+        background: #263d30;
+        box-shadow: var(--shadow);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .toast.error {
+        background: #8d3e2e;
+      }
+
+      .modal.hidden,
+      .hidden {
+        display: none !important;
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 20px 0 27px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 18px;
+      }
+
+      .footer a {
+        color: #617067;
+        text-decoration: none;
+      }
+
+      @media (max-width: 760px) {
+        .shell {
+          width: min(100% - 30px, 600px);
+        }
+
+        .topbar {
+          height: 68px;
+        }
+
+        .nav {
+          display: none;
+        }
+
+        .hero {
+          min-height: 280px;
+          margin: 18px 0 34px;
+          padding: 32px 26px;
+          border-radius: 21px;
+        }
+
+        .hero-art {
+          position: absolute;
+          right: -40px;
+          bottom: -23px;
+          width: 155px;
+          height: 155px;
+          margin: 0;
+          font-size: 75px;
+          opacity: 0.7;
+        }
+
+        .hero-copy {
+          max-width: 90%;
+        }
+
+        h1 {
+          font-size: 44px;
+          letter-spacing: -2.5px;
+        }
+
+        .hero-copy p {
+          max-width: 340px;
+          font-size: 13px;
+        }
+
+        .restaurant-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        .restaurant-art {
+          height: 120px;
+        }
+
+        .restaurant-info {
+          padding: 13px;
+        }
+
+        .lower-grid {
+          grid-template-columns: 1fr;
+          margin-top: 34px;
+        }
+      }
+
+      @media (max-width: 460px) {
+        .shell {
+          width: calc(100% - 24px);
+        }
+
+        .brand {
+          font-size: 16px;
+        }
+
+        .account {
+          gap: 7px;
+        }
+
+        .account-name {
+          display: none;
+        }
+
+        .account .button {
+          min-height: 37px;
+          padding: 0 12px;
+          font-size: 11px;
+        }
+
+        .hero {
+          min-height: 265px;
+          padding: 26px 20px;
+        }
+
+        h1 {
+          font-size: 39px;
+        }
+
+        .section-head h2 {
+          font-size: 21px;
+        }
+
+        .restaurant-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .restaurant-art {
+          height: 140px;
+        }
+
+        .order-row {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .order-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="/" aria-label="Tomato Live home">
+        <span class="brand-mark">T</span>
+        <span>tomato<span class="brand-live">live</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#restaurants">Restaurants</a>
+        <a href="#orders">My orders</a>
+        <a href="#help">Help</a>
+      </nav>
+      <div class="account">
+        <span class="account-name" id="account-name"></span>
+        <button class="button secondary small hidden" id="logout-button" type="button">Sign out</button>
+        <button class="button small" id="login-button" type="button">Sign in</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> Your neighborhood, delivered</div>
+          <h1 id="hero-title">A little joy,<br />on the way.</h1>
+          <p>Find a new favorite from the kitchens around you. Follow every order from the first tap to your doorstep.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">🍅</div>
+      </section>
+
+      <section id="restaurants" aria-labelledby="restaurant-title">
+        <div class="section-head">
+          <div>
+            <h2 id="restaurant-title">Local favorites</h2>
+            <p>Good food, made nearby.</p>
+          </div>
+          <span class="restaurant-count" id="restaurant-count">Loading kitchens...</span>
+        </div>
+        <div class="restaurant-grid" id="restaurant-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel" id="orders">
+          <div class="panel-title">
+            <h2>Your orders</h2>
+            <span id="orders-caption">Sign in to get started</span>
+          </div>
+          <div class="order-list" id="order-list">
+            <div class="order-empty">Your next favorite meal is just around the corner.</div>
+          </div>
+        </div>
+
+        <div class="panel" id="help">
+          <div class="panel-title">
+            <h2>Order help</h2>
+            <span>Here for you</span>
+          </div>
+          <p class="support-copy">Ask about an order you have placed. Tomato Live support checks the latest order and delivery information.</p>
+          <form class="support-form" id="support-form">
+            <input id="support-question" aria-label="Ask about your order" maxlength="1000" placeholder="Where is my order?" required />
+            <button class="button small" type="submit">Ask</button>
+          </form>
+          <div class="support-answer hidden" id="support-answer" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> Tomato Live. Made for good food days.</span>
+        <div class="footer-links">
+          <a href="/docs" target="_blank" rel="noreferrer">API status</a>
+          <a href="/health/ready" target="_blank" rel="noreferrer">Service health</a>
+        </div>
+      </footer>
+    </main>
+
+    <div class="modal-backdrop hidden" id="auth-backdrop" role="presentation">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="modal-head">
+          <div>
+            <h2 id="auth-title">Welcome back</h2>
+            <p id="auth-subtitle">Sign in to see your orders.</p>
+          </div>
+          <button class="close-button" id="close-auth" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Account action">
+          <button class="tab selected" id="sign-in-tab" type="button" role="tab">Sign in</button>
+          <button class="tab" id="create-account-tab" type="button" role="tab">Create account</button>
+        </div>
+        <form class="form-grid" id="auth-form">
+          <div class="field hidden" id="name-field">
+            <label for="auth-name">Your name</label>
+            <input id="auth-name" name="name" autocomplete="name" maxlength="120" />
+          </div>
+          <div class="field hidden" id="account-type-field">
+            <label for="account-type">I am joining as a</label>
+            <select id="account-type">
+              <option value="customer">Customer</option>
+              <option value="restaurant">Restaurant partner</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="auth-email">Email address</label>
+            <input id="auth-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+          </div>
+          <div class="field">
+            <label for="auth-password">Password</label>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="128" required />
+          </div>
+          <div class="form-error" id="auth-error" role="alert"></div>
+          <button class="button modal-submit" id="auth-submit" type="submit">Sign in</button>
+          <p class="form-hint" id="auth-hint">Your account is kept secure with the Tomato Live API.</p>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="order-backdrop" role="presentation">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
+        <div class="modal-head">
+          <div>
+            <h2 id="order-title">Make it a meal</h2>
+            <p id="order-restaurant-name">Choose something delicious.</p>
+          </div>
+          <button class="close-button" id="close-order" type="button" aria-label="Close">×</button>
+        </div>
+        <form class="form-grid" id="order-form">
+          <div class="field">
+            <label for="item-name">What would you like?</label>
+            <input id="item-name" maxlength="120" placeholder="e.g. House special thali" required />
+          </div>
+          <div class="form-grid" style="grid-template-columns: 1fr 1fr">
+            <div class="field">
+              <label for="item-quantity">Quantity</label>
+              <input id="item-quantity" type="number" min="1" max="100" value="1" required />
+            </div>
+            <div class="field">
+              <label for="item-price">Price per item</label>
+              <input id="item-price" type="number" min="1" max="100000" step="0.01" placeholder="299" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="dropoff-location">Delivery location</label>
+            <input id="dropoff-location" placeholder="Latitude, longitude" value="12.9716, 77.5946" required />
+            <span class="form-hint">Enter coordinates as latitude, longitude for this demo.</span>
+          </div>
+          <div class="form-error" id="order-error" role="alert"></div>
+          <button class="button modal-submit" id="place-order-button" type="submit">Place order</button>
+          <p class="form-hint">Payment is confirmed securely by your payment provider. This demo creates the order but does not collect card details.</p>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const apiBase = window.location.origin;
+        const state = {
+          token: localStorage.getItem("tomato_token") || "",
+          user: null,
+          restaurants: [],
+          selectedRestaurant: null,
+          orders: [],
+          authMode: "login",
+          tracking: new Map(),
+        };
+        const statuses = ["PLACED", "ACCEPTED", "READY", "PICKED_UP", "DELIVERED"];
+        const restaurantIcons = ["🍛", "🥗", "🍜", "🥘", "🍲", "🍚"];
+        let toastTimer;
+
+        const byId = (id) => document.getElementById(id);
+        const escapeHtml = (value) =>
+          String(value ?? "").replace(/[&<>"']/g, (char) => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[char]);
+
+        async function request(path, options = {}) {
+          const headers = new Headers(options.headers || {});
+          if (state.token) headers.set("Authorization", `Bearer ${state.token}`);
+          if (options.body && !(options.body instanceof FormData)) {
+            headers.set("Content-Type", "application/json");
+          }
+          const response = await fetch(`${apiBase}${path}`, { ...options, headers });
+          const contentType = response.headers.get("content-type") || "";
+          const body = contentType.includes("application/json") ? await response.json() : await response.text();
+          if (!response.ok) {
+            const message = body && body.error ? body.error.message : `Request failed (${response.status})`;
+            throw new Error(message);
+          }
+          return body;
+        }
+
+        function toast(message, error = false) {
+          const el = byId("toast");
+          el.textContent = message;
+          el.classList.toggle("error", error);
+          el.classList.remove("hidden");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.classList.add("hidden"), 3800);
+        }
+
+        function showError(id, message) {
+          const el = byId(id);
+          el.textContent = message;
+          el.classList.add("visible");
+        }
+
+        function clearError(id) {
+          const el = byId(id);
+          el.textContent = "";
+          el.classList.remove("visible");
+        }
+
+        function renderAccount() {
+          byId("account-name").textContent = state.user ? `Hi, ${state.user.name}` : "";
+          byId("login-button").classList.toggle("hidden", Boolean(state.user));
+          byId("logout-button").classList.toggle("hidden", !state.user);
+          byId("orders-caption").textContent = state.user ? "Your recent deliveries" : "Sign in to get started";
+        }
+
+        async function loadRestaurants() {
+          const grid = byId("restaurant-grid");
+          try {
+            const result = await request("/api/restaurants");
+            state.restaurants = result.restaurants || [];
+            byId("restaurant-count").textContent =
+              `${state.restaurants.length} ${state.restaurants.length === 1 ? "kitchen" : "kitchens"}`;
+            if (!state.restaurants.length) {
+              grid.innerHTML = `
+                <div class="empty-state">
+                  <div class="empty-icon" aria-hidden="true">🍽️</div>
+                  <h3>Your table is waiting</h3>
+                  <p>No restaurants are listed yet. If you run a local kitchen, create a restaurant partner account and your listing will appear here.</p>
+                  <button class="button secondary small" id="partner-signup" type="button">List your restaurant</button>
+                </div>`;
+              byId("partner-signup").addEventListener("click", () => {
+                byId("account-type").value = "restaurant";
+                openAuth("register");
+              });
+              return;
+            }
+            grid.innerHTML = state.restaurants.map((restaurant, index) => `
+              <article class="restaurant-card">
+                <div class="restaurant-art" aria-hidden="true">${restaurantIcons[index % restaurantIcons.length]}</div>
+                <div class="restaurant-info">
+                  <div class="restaurant-meta">
+                    <h3 title="${escapeHtml(restaurant.name)}">${escapeHtml(restaurant.name)}</h3>
+                  </div>
+                  <div class="restaurant-sub">
+                    <span>Local kitchen</span>
+                    <span>Prep about ${Math.max(1, Math.round((restaurant.avg_prep_seconds || 600) / 60))} min</span>
+                  </div>
+                  <button class="button small order-from-button" data-restaurant-id="${escapeHtml(restaurant.id)}" type="button">Order from here <span aria-hidden="true">→</span></button>
+                </div>
+              </article>`).join("");
+            grid.querySelectorAll(".order-from-button").forEach((button) => {
+              button.addEventListener("click", () => {
+                state.selectedRestaurant = state.restaurants.find((r) => r.id === button.dataset.restaurantId);
+                if (!state.selectedRestaurant) return;
+                byId("order-restaurant-name").textContent = state.selectedRestaurant.name;
+                clearError("order-error");
+                if (!state.user) {
+                  openAuth("login");
+                  toast("Sign in to place your order.");
+                  return;
+                }
+                byId("order-backdrop").classList.remove("hidden");
+                byId("item-name").focus();
+              });
+            });
+          } catch (error) {
+            byId("restaurant-count").textContent = "Unavailable";
+            grid.innerHTML = `<div class="empty-state"><h3>We couldn't load the kitchens</h3><p>${escapeHtml(error.message)}. Check the API and refresh.</p><button class="button secondary small" id="retry-restaurants" type="button">Try again</button></div>`;
+            byId("retry-restaurants").addEventListener("click", loadRestaurants);
+          }
+        }
+
+        function orderStatus(order) {
+          const status = String(order.status || "PLACED").replaceAll("_", " ").toLowerCase();
+          const current = statuses.indexOf(order.status);
+          const progress = order.status === "CANCELLED" ? -1 : current;
+          const progressMarkup = order.status === "CANCELLED"
+            ? `<div class="status-track"><div class="track-step done"></div><div class="track-step"></div><div class="track-step"></div><div class="track-step"></div><div class="track-step"></div></div>`
+            : `<div class="status-track">${statuses.map((_, index) => `<span class="track-step ${index <= progress ? "done" : ""}"></span>`).join("")}</div>`;
+          const eta = order.eta && Number.isFinite(Number(order.eta.eta_seconds))
+            ? `${Math.ceil(Number(order.eta.eta_seconds) / 60)} min`
+            : order.eta_seconds != null ? `${Math.ceil(Number(order.eta_seconds) / 60)} min` : "Updating";
+          return `
+            <div class="order-row">
+              <div class="order-main">
+                <div class="order-name">Order ${escapeHtml(String(order.id).slice(0, 8))}</div>
+                <div class="order-detail">${order.payment_status === "PAID" ? `Estimated arrival ${escapeHtml(eta)}` : "Payment confirmation pending"} · ${new Date(order.placed_at || Date.now()).toLocaleString()}</div>
+                ${progressMarkup}
+                ${order.payment_status !== "PAID" && order.status !== "CANCELLED" ? `<div class="order-detail">The kitchen starts after your payment provider confirms the payment.</div>` : ""}
+              </div>
+              <div class="order-actions">
+                <span class="status-pill ${order.status !== "CANCELLED" ? "active" : ""}">${escapeHtml(status)}</span>
+                <button class="button secondary small track-order-button" data-order-id="${escapeHtml(order.id)}" type="button">Details</button>
+              </div>
+            </div>`;
+        }
+
+        async function refreshOrders() {
+          const list = byId("order-list");
+          if (!state.user || !state.token) {
+            state.orders = [];
+            list.innerHTML = `<div class="order-empty">Sign in to see your order history. New orders placed here will appear on this device.</div>`;
+            return;
+          }
+          if (state.user.role !== "customer") {
+            state.orders = [];
+            list.innerHTML = `<div class="order-empty">Order history is available to customer accounts.</div>`;
+            return;
+          }
+          let result;
+          try {
+            result = await request("/api/orders");
+          } catch (error) {
+            state.orders = [];
+            list.innerHTML = `<div class="order-empty">We couldn't load your orders: ${escapeHtml(error.message)}</div><button class="button secondary small" id="retry-orders" type="button">Try again</button>`;
+            byId("retry-orders").addEventListener("click", refreshOrders);
+            return;
+          }
+          state.orders = result.orders || [];
+          if (!state.orders.length) {
+            list.innerHTML = `<div class="order-empty">No recent orders yet. Choose a kitchen above to get started.</div>`;
+            return;
+          }
+          list.innerHTML = state.orders.map(orderStatus).join("");
+          list.querySelectorAll(".track-order-button").forEach((button) => {
+            button.addEventListener("click", () => showOrderDetails(button.dataset.orderId));
+          });
+        }
+
+        function showOrderDetails(id) {
+          const order = state.orders.find((item) => item.id === id);
+          if (!order) return;
+          const detail = order.payment_status === "PAID"
+            ? `${order.status.replaceAll("_", " ")}. ${order.eta_seconds != null ? `ETA ${Math.ceil(order.eta_seconds / 60)} minutes.` : ""}`
+            : `${order.status.replaceAll("_", " ")}. Payment is pending; delivery starts after the signed payment confirmation arrives.`;
+          toast(detail);
+        }
+
+        function openAuth(mode = "login") {
+          state.authMode = mode;
+          renderAuthMode();
+          clearError("auth-error");
+          byId("auth-backdrop").classList.remove("hidden");
+          byId("auth-email").focus();
+        }
+
+        function renderAuthMode() {
+          const register = state.authMode === "register";
+          byId("auth-title").textContent = register ? "Join the table" : "Welcome back";
+          byId("auth-subtitle").textContent = register ? "Create your Tomato Live account." : "Sign in to see your orders.";
+          byId("auth-submit").textContent = register ? "Create account" : "Sign in";
+          byId("name-field").classList.toggle("hidden", !register);
+          byId("account-type-field").classList.toggle("hidden", !register);
+          byId("auth-name").required = register;
+          byId("auth-password").autocomplete = register ? "new-password" : "current-password";
+          byId("sign-in-tab").classList.toggle("selected", !register);
+          byId("create-account-tab").classList.toggle("selected", register);
+        }
+
+        async function loadProfile() {
+          if (!state.token) return;
+          try {
+            const response = await request("/api/auth/me");
+            state.user = response.user;
+          } catch {
+            state.token = "";
+            state.user = null;
+            localStorage.removeItem("tomato_token");
+          }
+          renderAccount();
+          await refreshOrders();
+        }
+
+        byId("auth-form").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          clearError("auth-error");
+          const register = state.authMode === "register";
+          const submit = byId("auth-submit");
+          submit.disabled = true;
+          try {
+            const payload = {
+              email: byId("auth-email").value.trim(),
+              password: byId("auth-password").value,
+              ...(register ? { name: byId("auth-name").value.trim(), role: byId("account-type").value } : {}),
+            };
+            const result = await request(register ? "/api/auth/register" : "/api/auth/login", {
+              method: "POST",
+              body: JSON.stringify(payload),
+            });
+            state.token = result.token;
+            state.user = result.user;
+            localStorage.setItem("tomato_token", result.token);
+            byId("auth-backdrop").classList.add("hidden");
+            renderAccount();
+            if (register && result.user.role === "restaurant") await loadRestaurants();
+            await refreshOrders();
+            toast(register ? "Welcome to Tomato Live." : `Welcome back, ${result.user.name}.`);
+          } catch (error) {
+            showError("auth-error", error.message);
+          } finally {
+            submit.disabled = false;
+          }
+        });
+
+        byId("order-form").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          clearError("order-error");
+          if (!state.user || state.user.role !== "customer") {
+            showError("order-error", "Sign in with a customer account to place an order.");
+            return;
+          }
+          const coordinates = byId("dropoff-location").value.split(",").map((part) => Number(part.trim()));
+          if (coordinates.length !== 2 || !Number.isFinite(coordinates[0]) || !Number.isFinite(coordinates[1]) || Math.abs(coordinates[0]) > 90 || Math.abs(coordinates[1]) > 180) {
+            showError("order-error", "Enter a valid latitude and longitude, for example 12.9716, 77.5946.");
+            return;
+          }
+          const button = byId("place-order-button");
+          button.disabled = true;
+          try {
+            const order = await request("/api/orders", {
+              method: "POST",
+              headers: { "Idempotency-Key": crypto.randomUUID() },
+              body: JSON.stringify({
+                restaurant_id: state.selectedRestaurant.id,
+                items: [{
+                  name: byId("item-name").value.trim(),
+                  quantity: Number(byId("item-quantity").value),
+                  unit_price: Number(byId("item-price").value),
+                }],
+                dropoff_location: { lat: coordinates[0], lng: coordinates[1] },
+              }),
+            });
+            byId("order-backdrop").classList.add("hidden");
+            byId("order-form").reset();
+            byId("dropoff-location").value = "12.9716, 77.5946";
+            await refreshOrders();
+            byId("orders").scrollIntoView({ behavior: "smooth", block: "center" });
+            toast(`Order placed. Total: ${new Intl.NumberFormat(undefined, { style: "currency", currency: "INR" }).format(order.total)}. Payment confirmation is pending.`);
+          } catch (error) {
+            showError("order-error", error.message);
+          } finally {
+            button.disabled = false;
+          }
+        });
+
+        byId("support-form").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!state.user) {
+            openAuth("login");
+            toast("Sign in to ask about your order.");
+            return;
+          }
+          const answer = byId("support-answer");
+          answer.textContent = "Checking your order...";
+          answer.classList.remove("hidden");
+          try {
+            const result = await request("/api/support/ask", {
+              method: "POST",
+              body: JSON.stringify({ question: byId("support-question").value.trim() }),
+            });
+            answer.textContent = result.answer;
+          } catch (error) {
+            answer.textContent = error.message;
+          }
+        });
+
+        byId("login-button").addEventListener("click", () => openAuth("login"));
+        byId("logout-button").addEventListener("click", () => {
+          state.token = "";
+          state.user = null;
+          localStorage.removeItem("tomato_token");
+          renderAccount();
+          refreshOrders();
+          toast("You are signed out.");
+        });
+        byId("sign-in-tab").addEventListener("click", () => {
+          state.authMode = "login";
+          renderAuthMode();
+          clearError("auth-error");
+        });
+        byId("create-account-tab").addEventListener("click", () => {
+          state.authMode = "register";
+          renderAuthMode();
+          clearError("auth-error");
+        });
+        byId("close-auth").addEventListener("click", () => byId("auth-backdrop").classList.add("hidden"));
+        byId("close-order").addEventListener("click", () => byId("order-backdrop").classList.add("hidden"));
+        for (const backdrop of [byId("auth-backdrop"), byId("order-backdrop")]) {
+          backdrop.addEventListener("click", (event) => {
+            if (event.target === backdrop) backdrop.classList.add("hidden");
+          });
+        }
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            byId("auth-backdrop").classList.add("hidden");
+            byId("order-backdrop").classList.add("hidden");
+          }
+        });
+
+        byId("year").textContent = String(new Date().getFullYear());
+        renderAccount();
+        loadRestaurants();
+        loadProfile();
+        setInterval(() => {
+          if (state.user) refreshOrders().catch(() => {});
+        }, 20000);
+      })();
+    </script>
+  </body>
+</html>
